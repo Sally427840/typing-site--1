@@ -1,0 +1,133 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Typing Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Free Typing Practice</h1>
+  <p>Improve your speed and accuracy</p>
+</header>
+
+<main>
+  <div class="box">
+    <p id="text"></p>
+
+    <input type="text" id="input" placeholder="Start typing here..." />
+
+    <button onclick="startTest()">Start Test</button>
+
+    <div class="results">
+      <p>⏱ Time: <span id="time">0</span>s</p>
+      <p>⚡ WPM: <span id="wpm">0</span></p>
+      <p>🎯 Accuracy: <span id="accuracy">0</span>%</p>
+    </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+style . css
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  margin: 0;
+}
+
+header {
+  background: #222;
+  padding: 20px;
+}
+
+.box {
+  margin: 40px auto;
+  width: 90%;
+  max-width: 600px;
+  background: #1e1e1e;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#text {
+  margin-bottom: 20px;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.results {
+  margin-top: 20px;
+}
+script . js 
+const textDisplay = document.getElementById("text");
+const input = document.getElementById("input");
+
+const timeEl = document.getElementById("time");
+const wpmEl = document.getElementById("wpm");
+const accEl = document.getElementById("accuracy");
+
+let text = "Typing is a valuable skill that improves with consistent practice.";
+let startTime;
+let timer;
+
+function startTest() {
+  textDisplay.innerText = text;
+  input.value = "";
+  input.focus();
+
+  startTime = new Date();
+
+  timer = setInterval(updateTime, 1000);
+
+  input.addEventListener("input", checkTyping);
+}
+
+function updateTime() {
+  let currentTime = Math.floor((new Date() - startTime) / 1000);
+  timeEl.innerText = currentTime;
+}
+
+function checkTyping() {
+  let typed = input.value;
+
+  // Accuracy
+  let correct = 0;
+  for (let i = 0; i < typed.length; i++) {
+    if (typed[i] === text[i]) correct++;
+  }
+
+  let accuracy = Math.round((correct / text.length) * 100);
+  accEl.innerText = accuracy;
+
+  // Completed
+  if (typed === text) {
+    clearInterval(timer);
+
+    let timeTaken = (new Date() - startTime) / 1000;
+    let words = text.split(" ").length;
+    let wpm = Math.round((words / timeTaken) * 60);
+
+    wpmEl.innerText = wpm;
+  }
+}
